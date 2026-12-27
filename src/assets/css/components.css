@@ -56,7 +56,10 @@ iframe { border: 0; }
 .sqs-gallery-aspect-ratio-square .image-slide-anchor { padding-bottom: 100%; }
 .sqs-gallery-aspect-ratio-standard-vertical .image-slide-anchor { padding-bottom: 150%; }
 .image-slide-anchor img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-a.image-slide-anchor + .image-slide-title { pointer-events: none; }
+/* Name, role and ORCID (or the album title) fade in over the bottom of a photo */
+.sqs-gallery-block-grid .slide .margin-wrapper .image-slide-title { display: block; position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; background: #000; color: #fff; font-size: 16px; line-height: 25.5px; letter-spacing: 1px; opacity: 0; transition: opacity 0.4s ease-out; pointer-events: none; }
+.sqs-gallery-block-grid .slide .margin-wrapper:hover .image-slide-title,
+.sqs-gallery-block-grid .slide .margin-wrapper:focus-within .image-slide-title { opacity: 0.8; }
 
 /* Feeds: publication lists, event grids, carousels */
 .summary-block {
