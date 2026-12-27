@@ -4,9 +4,6 @@
 /news#block-yui_3_17_2_3_1442493714278_62538
 /news#vids
 /news#block-yui_3_17_2_2_1442371868193_567678
-/dong2019
-/jangra2015
-/regula2013
 /files/Flemming_NRDD_2011.pdf
 /files/Kawaoka_commentary_2005.pdf
 /files/nrmicro1172.pdf

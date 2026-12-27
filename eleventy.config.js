@@ -72,7 +72,7 @@ export default function (config) {
   config.addFilter("address", blocks.address);
   config.addFilter("topicSlug", (t) => String(t).replace(/ /g, "+"));
   config.addFilter("wrapPost", blocks.wrapPost);
-  config.addFilter("plainText", (s) => String(s ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+  config.addFilter("plainText", (s) => blocks.plain(s).replace(/\s+/g, " ").trim());
   // Words the publication search looks through (title, authors, abstract)
   config.addFilter("searchText", (raw) =>
     String(raw).replace(/\{%[\s\S]*?%\}|<[^>]+>|&\w+;/g, " ").replace(/\s+/g, " ").trim().slice(0, 4000),

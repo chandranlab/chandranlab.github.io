@@ -4,6 +4,7 @@ layout: layouts/base.njk
 {%- set list = collections[feedName] -%}
 {%- set post = { url: page.url, date: page.date, data: { title: title, link: link, author: author, topics: topics }, templateContent: content } -%}
 {%- set showBody = true -%}
+{%- set feedUrl = section or ("/blog" if feedName == "publications" else ("/events-feed" if feedName == "events" else "/news")) -%}
 {% if feedName == "news" %}<div id="page-body-header" class="extra-wrapper">{% set hdr %}{% include "news-header.njk" %}{% endset %}{{ hdr | wrapPost | safe }}</div>{% endif %}
 <div class="main-content">
 {% include "article.njk" %}

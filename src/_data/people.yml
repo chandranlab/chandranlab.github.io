@@ -17,10 +17,10 @@
   role: Staff Scientist
   orcid: 0000-0001-5225-9207
   photo: people/manpreet.webp
-  link: 'mailto: manpreet.kaur@einsteinmed.org'
+  link: mailto:manpreet.kaur@einsteinmed.edu
 - name: Caroline Martin
   role: Research Assistant Professor
-  orcid: 0009-0004-9800-8007
+  orcid: 0000-0001-9448-9182
   photo: people/1000040418.webp
   focus: 0.9999767485119048,0.0
   link: http://linkedin.com/in/carolinekmartin
@@ -82,7 +82,7 @@
   link: https://www.linkedin.com/in/isabel-steinberg-240734116/
 - name: Jacob Kudria
   role: MD/PhD Student
-  extra: 'ORCID:'
+  orcid: 0009-0009-4881-623X
   photo: people/20260505-121923.webp
   link: https://www.linkedin.com/in/jacob-kudria-269b30340
 - name: Karyme Paez
