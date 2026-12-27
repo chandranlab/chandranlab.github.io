@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { load as loadYaml } from "js-yaml";
@@ -10,6 +12,14 @@ const IMAGES = "src/assets/images";
 const TIMEZONE = "UTC";
 
 export default function (config) {
+  // Changes whenever the styles or scripts change, so browsers never keep an old copy
+  config.addGlobalData("assetVersion", () => {
+    const hash = createHash("sha1");
+    for (const dir of ["src/assets/css", "src/assets/js"])
+      for (const f of readdirSync(dir).sort()) if (/\.(css|js)$/.test(f)) hash.update(readFileSync(`${dir}/${f}`));
+    return hash.digest("hex").slice(0, 8);
+  });
+
   config.addPlugin(EleventyHtmlBasePlugin);
   config.addDataExtension("yml", (text) => loadYaml(text));
 

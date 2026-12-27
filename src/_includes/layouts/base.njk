@@ -37,11 +37,11 @@
 <link rel="icon" href="/assets/favicon.webp" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/assets/favicon-dark.webp" media="(prefers-color-scheme: dark)">
 {% if site.adobe_fonts_id %}<link rel="stylesheet" href="https://use.typekit.net/{{ site.adobe_fonts_id }}.css">
-{% else %}<link rel="stylesheet" href="/assets/css/fonts-free.css">
-{% endif %}<link rel="stylesheet" href="/assets/css/fonts.css">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<script src="/assets/js/site.js" defer></script>
+{% else %}<link rel="stylesheet" href="/assets/css/fonts-free.css?v={{ assetVersion }}">
+{% endif %}<link rel="stylesheet" href="/assets/css/fonts.css?v={{ assetVersion }}">
+<link rel="stylesheet" href="/assets/css/site.css?v={{ assetVersion }}">
+<link rel="stylesheet" href="/assets/css/components.css?v={{ assetVersion }}">
+<script src="/assets/js/site.js?v={{ assetVersion }}" defer></script>
 {% if content and "altmetric-embed" in content %}<script src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" async></script>
 {% endif %}</head>
 <body class="{% include 'body-class.njk' %}{% if here == '/' %} homepage{% endif %}{% if banner %} has-page-thumbnail{% endif %}{% if large_captions %} large-captions{% endif %}{{ ' ' + body_class if body_class }}">
