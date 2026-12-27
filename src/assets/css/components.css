@@ -60,6 +60,15 @@ iframe { border: 0; }
 .sqs-gallery-block-grid .slide .margin-wrapper .image-slide-title { display: block; position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; background: #000; color: #fff; font-size: 16px; line-height: 25.5px; letter-spacing: 1px; opacity: 0; transition: opacity 0.4s ease-out; pointer-events: none; }
 .sqs-gallery-block-grid .slide .margin-wrapper:hover .image-slide-title,
 .sqs-gallery-block-grid .slide .margin-wrapper:focus-within .image-slide-title { opacity: 0.8; }
+/* Phones and tablets have no mouse: show the name and role under the photo instead */
+@media (hover: none) {
+  .sqs-gallery-design-grid { display: flex; flex-wrap: wrap; }
+  .sqs-gallery-design-grid::after { display: none; }
+  .sqs-gallery-block-grid .slide .margin-wrapper .image-slide-title,
+  .sqs-gallery-block-grid .slide .margin-wrapper:hover .image-slide-title,
+  .sqs-gallery-block-grid .slide .margin-wrapper:focus-within .image-slide-title { position: static; padding: 6px 2px 12px; background: none; color: #333; font-size: 13px; line-height: 1.35; letter-spacing: 0; opacity: 1; }
+  .slide-orcid { display: none; }
+}
 
 /* Feeds: publication lists, event grids, carousels */
 .summary-block {
