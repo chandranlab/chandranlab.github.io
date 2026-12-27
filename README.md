@@ -85,6 +85,7 @@ galleries:
 ```
 
 For an event without its own page, leave out everything after `thumbnail` and add `link: /some-page`.
+To make the picture open larger instead of following the link, add `enlarge: events/big-picture.webp`. The title still follows the link.
 
 ### Add or remove a lab member
 

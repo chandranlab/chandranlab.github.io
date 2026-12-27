@@ -145,7 +145,8 @@ document.addEventListener("click", (e) => {
   const link = e.target.closest("[data-lightbox]");
   if (!link || e.metaKey || e.ctrlKey) return;
   e.preventDefault();
-  const links = $$("[data-lightbox]", link.closest(".sqs-gallery"));
+  const gallery = link.closest(".sqs-gallery");
+  const links = gallery ? $$("[data-lightbox]", gallery) : [link];
   openLightbox(links, links.indexOf(link));
 });
 
