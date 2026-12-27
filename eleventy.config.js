@@ -73,6 +73,19 @@ export default function (config) {
   config.addFilter("topicSlug", (t) => String(t).replace(/ /g, "+"));
   config.addFilter("wrapPost", blocks.wrapPost);
   config.addFilter("plainText", (s) => blocks.plain(s).replace(/\s+/g, " ").trim());
+  // The sentence Google shows under a link when a page has no search_description:
+  // the abstract of a paper, or the first real paragraph of a news post or event
+  config.addFilter("autoDescription", (raw, lead) => {
+    const body = String(raw ?? "").replace(/^---[\s\S]*?\n---\n/, "").replace(/\{%[\s\S]*?%\}/g, "\n");
+    const abstract = body.split(/>\s*ABSTRACT\s*</i)[1];
+    const clean = (s) => blocks.plain(s.replace(/<sup>[\s\S]*?<\/sup>/g, "")).replace(/\s+/g, " ").trim();
+    const text = [...(abstract ? `<${abstract}` : body).matchAll(/<(p|h3)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+      .map((m) => clean(m[2]))
+      .find((t) => t.length >= 70 && !/^\[|doi:| \| .* \| /i.test(t));
+    if (!text) return "";
+    const full = lead ? `${lead}: ${text}` : text;
+    return full.length <= 158 ? full : `${full.slice(0, 157).replace(/\s+\S*$/, "").replace(/[\s,;:.–—-]+$/, "")}…`;
+  });
   // Words the publication search looks through (title, authors, abstract)
   config.addFilter("searchText", (raw) =>
     String(raw).replace(/\{%[\s\S]*?%\}|<[^>]+>|&\w+;/g, " ").replace(/\s+/g, " ").trim().slice(0, 4000),

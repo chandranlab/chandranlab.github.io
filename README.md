@@ -116,7 +116,7 @@ In a page that uses these blocks around text, wrap the text in `{% text %}` ... 
 
 **Size.** GitHub Pages allows 1 GB, and the site is about 0.6 GB. Put new recordings on YouTube or a podcast host rather than here, and link to them.
 
-**Titles in search results.** Papers and news posts use their own `title`. To show a different title in the browser tab and in search results, add `tab_title: ...` to the page. The sitemap (`/sitemap.xml`) and `/robots.txt` are made automatically.
+**Titles in search results.** Papers and news posts use their own `title`. To show a different title in the browser tab and in search results, add `tab_title: ...` to the page. For the text under the link, papers use their abstract and news posts their first paragraph; to write your own, add `search_description: ...` (up to about 155 characters). Neither one shows on the page. The sitemap (`/sitemap.xml`) and `/robots.txt` are made automatically.
 
 ## Working on your own computer
 

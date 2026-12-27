@@ -2,18 +2,34 @@
 {%- set shownTitle = page_title or title -%}
 {#- Browser tab and search results: papers and posts use their own title, not the banner's -#}
 {%- set tabTitle = tab_title or ((title | plainText) if (feedName in ['publications', 'news'] or section == '/blog') and title else shownTitle) -%}
+{#- Archive pages: say which month or topic they cover -#}
+{%- if month and month.key -%}
+  {%- set tabTitle = ("News, " if section == "/news" else "Papers, ") + (month.key | monthName) -%}
+  {%- set archiveText = ("News" if section == "/news" else "Papers") + " from the Chandran Lab at Albert Einstein College of Medicine, " + (month.key | monthName) + "." -%}
+{%- elif topic and topic.name -%}
+  {%- set tabTitle = "Papers: " + topic.name -%}
+  {%- set archiveText = "Chandran Lab papers filed under " + topic.name + ", with abstracts and links." -%}
+{%- elif pagination and pagination.pageNumber -%}
+  {%- set tabTitle = tabTitle + ", page " + (pagination.pageNumber + 1) -%}
+  {%- set archiveText = ("News" if section == "/news" else "Papers") + " from the Chandran Lab at Albert Einstein College of Medicine, page " + (pagination.pageNumber + 1) + "." -%}
+{%- endif -%}
+{#- Text under the link in search results. Not shown on the page itself. -#}
+{%- set searchText = (archiveText or search_description) or ((page.rawInput | autoDescription(summary | plainText if feedName == "publications" and summary else "")) if not pagination else "") -%}
+{%- if not searchText and "/photos/" in page.inputPath -%}{%- set searchText = "Photos from the Chandran Lab at Albert Einstein College of Medicine: " + (shownTitle | plainText) + "." -%}{%- endif -%}
+{%- if not searchText and here != "/" and shownTitle -%}{%- set searchText = (tabTitle | plainText) + " | The Chandran Lab at Albert Einstein College of Medicine" -%}{%- endif -%}
 {%- set image = banner or thumbnail -%}
 <!doctype html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if here == "/" %}{{ site.name }}{% else %}{{ tabTitle }} — {{ site.name }}{% endif %}</title>
-<meta name="description" content="{{ (description or (summary | plainText) or site.description) }}">
+<title>{% if here == "/" %}{{ tab_title or site.name }}{% else %}{{ tabTitle }} — {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ searchText or site.description }}">
 {% if noindex %}<meta name="robots" content="noindex">
 {% endif %}<link rel="canonical" href="{{ site.url }}{{ here if here != '/' else '' }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ tab_title or title or site.name }}">
+<meta property="og:description" content="{{ searchText or site.description }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ here }}">
 <meta property="og:image" content="{{ site.url }}/assets/images/{{ thumbnail or 'site/lab-logo-2017-v5-01.webp' }}">

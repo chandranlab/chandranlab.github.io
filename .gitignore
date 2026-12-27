@@ -5,3 +5,6 @@ _site/
 _to_delete/
 _pdf-samples/
 Claude outputs/
+
+# Search and visitor reports (private)
+*Performance-on-Search*
