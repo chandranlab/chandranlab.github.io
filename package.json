@@ -1,0 +1,20 @@
+{
+  "name": "chandran-lab-website",
+  "private": true,
+  "type": "module",
+  "description": "The Chandran Lab website (www.chandranlab.org)",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "check": "node scripts/check-links.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "image-size": "^2.4.0",
+    "js-yaml": "^5.6.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,14 @@
+<div class="sqs-block form-block sqs-block-form"><div class="sqs-block-content"><div class="form-wrapper">
+<form class="contact-form" method="post" action="mailto:{{ site.email }}" data-mailto="{{ site.email }}" data-subject="Plasmid library submission">
+{% for q in plasmid_form %}{% set required %}{% if q.required %} <span class="required">(required)</span>{% endif %}{% endset %}
+{% if q.type == "radio" %}<fieldset class="form-item choices"><legend class="title">{{ q.label }}{{ required | safe }}</legend>
+{% for option in q.options %}<label class="option"><input type="radio" name="{{ q.label }}" value="{{ option }}"{% if q.required %} required{% endif %}>{{ option }}</label>
+{% endfor %}</fieldset>
+{% else %}<div class="form-item"><label class="title" for="q{{ loop.index }}">{{ q.label }}{{ required | safe }}</label>
+{% if q.help %}<p class="help">{{ q.help | safe }}</p>{% endif %}
+{% if q.type == "textarea" %}<textarea id="q{{ loop.index }}" name="{{ q.label }}"{% if q.required %} required{% endif %}></textarea>
+{% else %}<input id="q{{ loop.index }}" name="{{ q.label }}" type="text"{% if q.type == "number" %} inputmode="numeric" pattern="[0-9]*"{% endif %}{% if q.placeholder %} placeholder="{{ q.placeholder }}"{% endif %}{% if q.required %} required{% endif %}>{% endif %}</div>
+{% endif %}{% endfor %}
+  <div class="form-button-wrapper"><button type="submit">Submit</button></div>
+</form>
+</div></div></div>

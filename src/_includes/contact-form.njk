@@ -1,0 +1,13 @@
+<div class="sqs-block form-block sqs-block-form"><div class="sqs-block-content"><div class="form-wrapper">
+<form class="contact-form" method="post" action="{{ site.form_address or ('mailto:' + site.email) }}"{% if not site.form_address %} data-mailto="{{ site.email }}"{% endif %} data-subject="Message from the lab website">
+{% if site.form_address %}  <input type="hidden" name="_subject" value="Message from the lab website">
+  <div hidden><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></div>
+{% endif %}  <fieldset class="form-item name"><legend class="title">Name</legend>
+    <div class="field"><label class="caption" for="fname">First Name <span class="required">(required)</span></label><input id="fname" name="First name" type="text" autocomplete="given-name" required></div>
+    <div class="field"><label class="caption" for="lname">Last Name <span class="required">(required)</span></label><input id="lname" name="Last name" type="text" autocomplete="family-name" required></div>
+  </fieldset>
+  <div class="form-item"><label class="title" for="email">Email Address <span class="required">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  <div class="form-item"><label class="title" for="message">Message <span class="required">(required)</span></label><textarea id="message" name="Message" required></textarea></div>
+  <div class="form-button-wrapper"><button type="submit">Submit</button></div>
+</form>
+</div></div></div>

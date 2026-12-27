@@ -1,0 +1,23 @@
+{#- One post. Needs: post (a collection item), feedUrl, showBody -#}
+{%- set url = post.url | cleanUrl if post.url else post.data.link -%}
+{%- set d = post.data -%}
+<article class="hentry post-type-text">
+<div class="content-wrapper"><div class="post{{ ' link-list-item' if d.link }}">
+<header>
+  <span class="article-dateline-above-title"><span class="date"><a href="{{ url }}"><time class="published" datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></a></span></span>
+  <h1 class="entry-title"><a href="{{ d.link or url }}"{% if d.link %} target="_blank" rel="noopener"{% endif %}>{{ d.title }}{% if d.link %}<span class="passthrough">&rarr;</span>{% endif %}</a></h1>
+  <span class="article-dateline"><span class="date"><a href="{{ url }}"><time class="published" datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></a><span class="delimiter">/</span></span></span>
+  <span class="article-byline"><span class="author"><a href="{{ feedUrl }}">{{ d.author or "Kartik Chandran" }}</a></span></span>
+</header>
+{% if showBody %}<div class="body entry-content">{{ post.templateContent | wrapPost | safe }}</div>
+{% elif d.summary %}{% if d.thumbnail %}<div class="excerpt-thumb"><div class="intrinsic"><div class="content"><a href="{{ url }}" class="excerpt-image"><img src="{{ d.thumbnail | thumb(500) }}" alt="" loading="lazy"></a></div></div></div>{% endif %}
+<div class="body entry-content excerpt-content"><p>{{ d.summary | safe }}</p><span class="inline-action"><a class="inline-read-more" href="{{ d.read_more or url }}">Read More</a></span></div>
+{% endif %}<footer class="article-meta"><div>
+  <span class="article-dateline"><span class="date"><a href="{{ url }}"><i class="icon-calendar"></i><time class="published" datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time></a><span class="delimiter">/</span></span></span>
+  <span class="article-byline"><span class="author"><a href="{{ feedUrl }}"><i class="icon-user"></i>{{ d.author or "Kartik Chandran" }}</a></span></span>
+  {% if d.link %}<span class="source"><span class="delimiter">/</span><a href="{{ d.link }}" target="_blank" rel="noopener"><i class="icon-share"></i>Source</a></span>{% endif %}
+  {% if d.topics %}<div class="tags"><i class="icon-tag"></i>{% for t in d.topics %}<a href="/blog/tag/{{ t | topicSlug }}" rel="tag">{{ t }}</a>{{ ", " if not loop.last }}{% endfor %}</div>{% endif %}
+  <div class="shareLoveButtons"><button type="button" class="share-button" data-share="{{ url }}" data-title="{{ d.title }}"><span class="share-icon"></span>Share</button></div>
+</div></footer>
+</div></div>
+</article>

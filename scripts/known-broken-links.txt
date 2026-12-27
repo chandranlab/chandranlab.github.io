@@ -1,0 +1,19 @@
+# Links that were already broken on the old Squarespace site.
+# "npm run check" ignores these. When you fix one, delete its line here.
+/news#block-yui_3_17_2_17_1415851749306_12676
+/news#block-yui_3_17_2_3_1442493714278_62538
+/news#vids
+/news#block-yui_3_17_2_2_1442371868193_567678
+/dong2019
+/jangra2015
+/regula2013
+/files/Flemming_NRDD_2011.pdf
+/files/Kawaoka_commentary_2005.pdf
+/files/nrmicro1172.pdf
+/publicationstagfilovirus#browse-by-keyword
+/publicationstagfilovirus#section
+/publicationstagfilovirus#section-19
+/publicationstagfilovirus#section-20
+/research#npc1
+/research#battleplan
+/publications#block-yui_3_17_2_1_1737031763164_97404

@@ -1,0 +1,19 @@
+---
+pagination: { data: collections.news, size: 20, alias: posts }
+permalink: "/news/{% if pagination.pageNumber %}page/{{ pagination.pageNumber + 1 }}{% else %}index{% endif %}.html"
+layout: layouts/base.njk
+title: news & media
+banner: news/word-cloud.webp
+banner_focus: 0.51,0.58
+section: /news
+body_class: collection-type-blog view-list
+---
+<div id="page-body-header" class="extra-wrapper">{% set hdr %}{% include "news-header.njk" %}{% endset %}{{ hdr | wrapPost | safe }}</div>
+<div class="main-content">
+{% set feedUrl = "/news" %}{% set showBody = true %}
+{% for post in posts %}{% include "article.njk" %}{% endfor %}
+<nav class="page pagination" aria-label="Pages"><div class="content-wrapper"><ul>
+{% if pagination.href.previous %}<li class="prev"><a href="{{ pagination.href.previous | cleanUrl }}" id="prevLink"><i class="icon-chevron-left"></i>Previous</a></li>{% endif %}
+{% if pagination.href.next %}<li class="next"><a href="{{ pagination.href.next | cleanUrl }}" id="nextLink">Next<i class="icon-chevron-right"></i></a></li>{% endif %}
+</ul></div></nav>
+</div>

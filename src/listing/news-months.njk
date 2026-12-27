@@ -1,0 +1,16 @@
+---
+pagination: { data: collections.newsMonths, size: 1, alias: month }
+permalink: "/news/month/{{ month.key }}.html"
+layout: layouts/base.njk
+eleventyComputed: { title: "{{ month.key | monthName }}" }
+page_title: news & media
+banner: news/word-cloud.webp
+banner_focus: 0.51,0.58
+section: /news
+body_class: collection-type-blog view-list
+---
+<div id="page-body-header" class="extra-wrapper">{% set hdr %}{% include "news-header.njk" %}{% endset %}{{ hdr | wrapPost | safe }}</div>
+<div class="main-content">
+{% set feedUrl = "/news" %}{% set showBody = true %}
+{% for post in month.posts %}{% include "article.njk" %}{% endfor %}
+</div>

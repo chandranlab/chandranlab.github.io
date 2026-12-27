@@ -1,0 +1,13 @@
+---
+pagination: { data: collections.oldUrls, size: 1, alias: move }
+permalink: "{{ move.from }}.html"
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Moved</title>
+<link rel="canonical" href="{{ site.url }}{{ move.to }}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={{ move.to | htmlBaseUrl }}"></head>
+<body><p>This page has moved to <a href="{{ move.to }}">{{ move.to }}</a>.</p></body>
+</html>

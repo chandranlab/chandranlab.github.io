@@ -1,0 +1,32 @@
+# Settings used on every page.
+name: The Chandran Lab
+url: https://www.chandranlab.org
+description: The Chandran Lab at Albert Einstein College of Medicine studies how emerging viruses enter cells, and how to stop them.
+email: kartik.chandran@einsteinmed.edu
+linkedin: https://www.linkedin.com/pub/kartik-chandran/2/b44/b95
+footer: © 2015, Kartik Chandran Laboratory
+
+# The dark bar across the top of every page. Set show: false to hide it.
+announcement:
+  show: true
+  text: The Chandran Lab is seeking a new Research Technician! Click this banner for more information.
+  link: /tech-opening-2026
+
+# The menu
+menu:
+  - { label: home, link: / }
+  - { label: news & media, link: /news }
+  - { label: research, link: /research }
+  - { label: team, link: /people }
+  - { label: publications, link: /publications }
+  - { label: find us, link: /findus }
+  - { label: positions, link: /position }
+
+# The contact form on the "find us" page is delivered by Formspree (https://formspree.io).
+# Paste the form's address here, for example "https://formspree.io/f/abcdwxyz".
+# While this is empty, the form opens the visitor's own email program instead.
+form_address: ""
+
+# Adobe Fonts project ID that includes Proxima Nova and Adobe Garamond Pro.
+# While this is empty, the site uses Metropolis and EB Garamond (free look-alikes).
+adobe_fonts_id: ""

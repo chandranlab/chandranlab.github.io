@@ -1,0 +1,41 @@
+---
+tab_title: "Cathepsin publications"
+title: publications
+banner: publications/fullsizerender-2-copy.webp
+---
+<div class="row">
+<div class="col-12">
+{% text id='top', tint='blue' %}
+<h2>Selected publications</h2>
+<h3>(Click <strong><a target="_blank" href="http://1.usa.gov/1Jl4tnZ">here</a></strong> for <a href="http://1.usa.gov/1Jl4tnZ">complete bibliography</a><a href="http://1.usa.gov/1Jl4tnZ">)</a>&nbsp;</h3>
+{% endtext %}
+{% line %}
+{% feed 'publications', layout='carousel', featured=true, columns=3, width=270, crop='none', align='center', photos='tall', heading='FEATURED' %}
+{% line %}
+{% text id='browse-by-keyword', tint='blue' %}
+<h3><strong>Browse by keyword: </strong></h3>
+<h3><a href="/publicationstagfilovirus#browse-by-keyword">Ebola virus</a> | <a href="/publicationstagfilovirus#browse-by-keyword">Filovirus</a>es | <a href="/publicationstaghantavirus#browse-by-keyword">Hantaviruses</a> | <a target="_blank" href="/pubstaghostfactors#browse-by-keyword">Host factors </a>| <a href="/pubstagviralreceptors#browse-by-keyword">Viral receptors</a> | <a href="/pubstagnpc1#browse-by-keyword">NPC1</a> | <a href="/pubstagmembranefusion#browse-by-keyword">Membrane fusion</a> | <a href="/pubstagantivirals#browse-by-keyword">Antivirals—small molecules</a> | <a href="/pubstagantibodies#browse-by-keyword">Antivirals—antibodies</a> | <a href="/pubstagcathepsins#browse-by-keyword">Cathepsins</a> | <a href="/pubstagcelldeath#browse-by-keyword">Cell death</a> | <a href="/pubstagreviews#browse-by-keyword">Review articles</a></h3>
+{% endtext %}
+{% feed 'publications', layout='carousel', tag='cathepsin', columns=3, width=270, align='center', photos='tall', heading='CATHEPSIN PROTEASES' %}
+{% line %}
+{% text tint='blue' %}
+<h3><strong>Browse by year: </strong></h3>
+<h3><a href="#section-32">2016</a> |&nbsp;<a href="#section">2015</a> | <a href="#section">2014</a> | <a href="#section-19">2013</a> | <a href="#section-19">2012</a> | <a href="#section-20">2011</a> | <a href="#section-20">2010</a></h3>
+{% endtext %}
+{% feed 'publications', layout='carousel', tag='2016-2017', columns=3, width=270, align='center', photos='tall', heading='2016–2017', id='section-32' %}
+{% feed 'publications', layout='carousel', tag='2014–2015', columns=3, width=270, align='center', photos='tall', heading='2014–2015', id='section' %}
+{% line %}
+{% feed 'publications', layout='carousel', tag='2012–2013', limit=10, columns=3, width=270, align='center', photos='tall', heading='2012–2013', id='section-19' %}
+{% line %}
+{% feed 'publications', layout='carousel', tag='2010–2011', columns=3, width=270, crop='none', align='center', photos='tall', heading='2010–2011', id='section-20' %}
+{% line %}
+</div>
+</div>
+<div class="row">
+<div class="col-6">
+{% spacer %}
+</div>
+<div class="col-6">
+{% spacer %}
+</div>
+</div>

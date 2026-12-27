@@ -1,0 +1,59 @@
+# The questions on the plasmid submission form (/resources).
+# type: text, number, textarea or radio (radio needs options).
+- label: "Temporary plasmid identifier"
+  type: text
+  required: true
+  help: "Your initials followed by a number. E.g., 'KC001'. You will provide a tube of DNA to Cecelia or Tanwee with this number. They will then assign an official plasmid number and let you know what it is."
+- label: "Plasmid type"
+  type: radio
+  required: true
+  options:
+    - "pMAM (mammalian expn)"
+    - "pVSV (VSV expn vector)"
+    - "pRET (Retroviral vector)"
+    - "pLEN (Lentiviral vector)"
+    - "pVEC (Vector plasmid)"
+    - "pBAC (Baculovirus vector)"
+    - "pADV (Adenovirus vector)"
+    - "pECO (E. coli expression vector)"
+    - "pNPC1 (NPC1-related vector)"
+- label: "Plasmid name"
+  type: text
+  required: true
+  help: "E.g., 'pcDNA3.1-Ebola virus GP'"
+- label: "Insert"
+  type: text
+  required: true
+  help: "E.g., 'Ebola virus (EBOV) GP Mayinga'"
+- label: "Plasmid length (bp)"
+  type: number
+  help: "If known. Enter numbers only."
+- label: "Base vector"
+  type: text
+  required: true
+  help: "E.g., 'pcDNA3.1(+)'"
+- label: "Resistance"
+  type: radio
+  required: true
+  options:
+    - "Ampicillin"
+    - "Kanamycin"
+    - "Gentamycin"
+    - "Tetracycline"
+    - "Chloramphenicol"
+- label: "Special growth condition"
+  type: text
+  required: true
+  placeholder: "None"
+  help: "Indicate if applicable. E.g., 'Grow at 30˚C'"
+- label: "Creator"
+  type: text
+  required: true
+  help: "E.g., 'Iva Problem'"
+- label: "Plasmid sequence"
+  type: textarea
+  help: "A, T, C, G only, please.<br><br>Please make every effort to include sequence. If sequence is not available, please note this in the Description, and provide any available cloning info.<br><br>Also, if you're providing only the insert sequence, please note this in Description."
+- label: "Description"
+  type: textarea
+  required: true
+  help: "Please enter as much descriptive text as possible, including the originator of the plasmid and keywords:<br><br>'Ebola virus GP (Mayinga isolate) was cloned with XhoI and BamHI sites'<br><br>'Plasmid was provided by Dr. Nice Guy Scientist .'<br><br>'A pox on Dr. Nice Guy's house—he didn't tell me that the insert has three point mutations at residues Asn 42, Pro 94, and Ala 103.<br><br>I fixed these to Asp, Gly, and Val by site-directed mutagenesis.'"

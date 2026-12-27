@@ -1,0 +1,29 @@
+{% line %}
+{% text %}
+<h2>VIDEO CAROUSEL</h2>
+{% endtext %}
+<div class="row">
+<div class="col-1">
+{% spacer %}
+</div>
+<div class="col-10">
+{% videos news_videos %}
+</div>
+<div class="col-1">
+{% spacer %}
+</div>
+</div>
+{% line %}
+{% text %}
+<h2>FEATURED NEWS</h2>
+{% endtext %}
+{% feed 'news', layout='autogrid', featured=true, limit=3, columns=3, gap=15, width=290, photos='tall' %}
+{% line %}
+{% text %}
+<h2>ARCHIVED NEWS</h2>
+{% endtext %}
+{% months 'news' %}
+{% line %}
+{% text id='latest-news' %}
+<h2>LATEST NEWS</h2>
+{% endtext %}

@@ -1,0 +1,13 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- set where = item.url | cleanUrl if item.url else "" %}
+{%- if where and ".html" in item.outputPath and not item.data.noindex and where != "/404" and where != "/researchold" and where != "/publicationsold" %}
+  <url><loc>{{ site.url }}{{ (where if where != "/" else "/") | safe }}</loc></url>
+{%- endif %}
+{%- endfor %}
+</urlset>

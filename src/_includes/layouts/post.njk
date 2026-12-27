@@ -1,0 +1,15 @@
+---
+layout: layouts/base.njk
+---
+{%- set list = collections[feedName] -%}
+{%- set post = { url: page.url, date: page.date, data: { title: title, link: link, author: author, topics: topics }, templateContent: content } -%}
+{%- set showBody = true -%}
+{% if feedName == "news" %}<div id="page-body-header" class="extra-wrapper">{% set hdr %}{% include "news-header.njk" %}{% endset %}{{ hdr | wrapPost | safe }}</div>{% endif %}
+<div class="main-content">
+{% include "article.njk" %}
+{% set near = list | neighbours(page.url) %}
+<nav class="item pagination" aria-label="More posts"><div class="content-wrapper"><ul>
+{% if near.newer %}<li class="prev"><a href="{{ near.newer | address }}" title="{{ near.newer.data.title }}" id="prevLink"><i class="icon-chevron-left"></i><span class="prev-title">{{ near.newer.data.title | shorten(28) }}</span></a></li>{% endif %}
+{% if near.older %}<li class="next"><a href="{{ near.older | address }}" title="{{ near.older.data.title }}" id="nextLink"><span class="next-title">{{ near.older.data.title | shorten(34) }}</span><i class="icon-chevron-right"></i></a></li>{% endif %}
+</ul></div></nav>
+</div>

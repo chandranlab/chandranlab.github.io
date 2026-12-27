@@ -1,0 +1,72 @@
+{%- set here = page.url | cleanUrl -%}
+{%- set shownTitle = page_title or title -%}
+{#- Browser tab and search results: papers and posts use their own title, not the banner's -#}
+{%- set tabTitle = tab_title or ((title | plainText) if (feedName in ['publications', 'news'] or section == '/blog') and title else shownTitle) -%}
+{%- set image = banner or thumbnail -%}
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if here == "/" %}{{ site.name }}{% else %}{{ tabTitle }} — {{ site.name }}{% endif %}</title>
+<meta name="description" content="{{ (description or (summary | plainText) or site.description) }}">
+{% if noindex %}<meta name="robots" content="noindex">
+{% endif %}<link rel="canonical" href="{{ site.url }}{{ here if here != '/' else '' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ tab_title or title or site.name }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ here }}">
+<meta property="og:image" content="{{ site.url }}/assets/images/{{ thumbnail or 'site/lab-logo-2017-v5-01.webp' }}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.webp" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/favicon-dark.webp" media="(prefers-color-scheme: dark)">
+{% if site.adobe_fonts_id %}<link rel="stylesheet" href="https://use.typekit.net/{{ site.adobe_fonts_id }}.css">
+{% else %}<link rel="stylesheet" href="/assets/css/fonts-free.css">
+{% endif %}<link rel="stylesheet" href="/assets/css/fonts.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<script src="/assets/js/site.js" defer></script>
+{% if content and "altmetric-embed" in content %}<script src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" async></script>
+{% endif %}</head>
+<body class="{% include 'body-class.njk' %}{% if here == '/' %} homepage{% endif %}{% if banner %} has-page-thumbnail{% endif %}{% if large_captions %} large-captions{% endif %}{{ ' ' + body_class if body_class }}">
+{% if site.announcement.show %}<div class="sqs-announcement-bar" data-announcement="{{ site.announcement.text }}">
+  {% if site.announcement.link %}<a class="sqs-announcement-bar-url" href="{{ site.announcement.link }}" aria-label="{{ site.announcement.text }}"></a>{% endif %}
+  <div class="sqs-announcement-bar-text"><button type="button" class="sqs-announcement-bar-close" aria-label="Close announcement"></button><p>{{ site.announcement.text }}</p></div>
+</div>
+{% endif %}<nav id="mobile-navigation" aria-label="Menu">
+  <span id="mobile-navigation-title"><a href="/">{{ site.name }}</a></span>
+  <button type="button" id="mobile-navigation-label" aria-expanded="false" aria-label="Menu"></button>
+  <ul>
+  {%- for item in site.menu %}
+    <li{% if here == item.link or section == item.link %} class="active-link"{% endif %}><a href="{{ item.link }}">{{ item.label }}</a></li>
+  {%- endfor %}
+  </ul>
+</nav>
+<div id="canvas-wrapper"><div id="canvas">
+<div id="page-header-wrapper"><div id="page-header">
+  <div id="navigation-top"><div class="horizontal-navigation-bar clear with-logo">
+    <div id="banner-wrapper"><a href="/"><img id="banner" src="/assets/images/site/lab-logo-2017-v5-01.webp" alt="{{ site.name }}"></a></div>
+    <nav id="main-navigation" class="main-nav" aria-label="Main">
+      <ul>
+      {%- for item in site.menu %}
+        <li class="page-collection{% if here == item.link or section == item.link %} active-link{% endif %}"><a href="{{ item.link }}">{{ item.label }}</a><span class="delimiter">/</span></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+  </div></div>
+  <div id="banner-area-wrapper"><div id="banner-area">
+    {% if banner %}<div id="page-thumb"><img src="/assets/images/{{ banner }}" alt="" style="{{ banner | bannerStyle(banner_focus) }}"></div>
+    {% endif %}<div class="banner-overlay"></div>
+    <div id="page-title-wrapper">{% if here != "/" and shownTitle %}<h1 class="page-title">{{ shownTitle }}</h1>{% endif %}{% if description and not section %}<div class="page-description"><p>{{ description }}</p></div>{% endif %}</div>
+  </div></div>
+</div></div>
+<div id="page-body-wrapper" class="full-width"><div id="page-body"><div id="content-wrapper"><div id="content">
+{{ content | safe }}
+</div></div><div class="clearer" id="body-clearer"></div></div></div>
+<div id="page-footer-wrapper"><div id="page-footer">
+  {% include "social-links.njk" %}
+  <div class="extra-wrapper"><div class="sqs-layout sqs-grid-12 columns-12"><div class="row"><div class="col-12">{% text %}<p>{{ site.footer }}</p>{% endtext %}</div></div></div></div>
+</div></div>
+</div></div>
+</body>
+</html>

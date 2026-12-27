@@ -1,0 +1,11 @@
+---
+permalink: /events-feed/index.html
+layout: layouts/base.njk
+title: events feed
+section: /events-feed
+body_class: collection-type-blog view-list
+---
+<div class="main-content">
+{% set feedUrl = "/events-feed" %}
+{% for post in collections.events %}{% if loop.index <= 20 %}{% include "article.njk" %}{% endif %}{% endfor %}
+</div>
